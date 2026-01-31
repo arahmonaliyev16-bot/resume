@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ resume.fullname }} - Resume</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+        .container { background: #fff; padding: 20px; border-radius: 10px; max-width: 900px; margin: auto; }
+        h1 { color: #333; }
+        h2 { color: #555; margin-top: 30px; }
+        ul { list-style: none; padding-left: 0; }
+        li { margin-bottom: 10px; }
+        p { margin-bottom: 12px; }
+        .project { margin-bottom: 30px; }
+        .project-title { font-weight: bold; font-size: 18px; margin-bottom: 5px; }
+        .project-tech { font-style: italic; margin-bottom: 10px; }
+        .project-tasks { margin-left: 20px; }
+        .project-tasks li { list-style-type: disc; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ resume.fullname }}</h1>
+        <p>Address: {{ resume.address }}</p>
+        <p>Email: {{ resume.email }} | Phone: {{ resume.phone }}</p>
+
+        <h2>Summary</h2>
+        <p>{{ resume.summary }}</p>
+
+        <h2>Skills</h2>
+        <ul>
+            {% for skill in resume.skills %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+        <h2>Education</h2>
+        <ul>
+            {% for edu in resume.education %}
+                <li>{{ edu.degree }} ({{ edu.year }})</li>
+            {% endfor %}
+        </ul>
+
+        <h2>Projects & Experience</h2>
+
+        <!-- Online Shop Backend -->
+        <div class="project">
+            <div class="project-title">Online Shop Backend</div>
+            <div class="project-tech">Django REST Framework</div>
+            <ul class="project-tasks">
+                <li>Built a RESTful backend for an online store with role-based user access, enabling secure management of products for 3 user types and reducing manual errors by 25%.</li>
+                <li>Implemented three user roles (Admin, Seller, Buyer), enabling secure and role-specific access to the system, reducing unauthorized actions.</li>
+                <li>Developed API endpoints for sellers to upload and manage products, streamlining product management and improving operational efficiency.</li>
+                <li>Created shopping cart functionality and simulated payment logic, enhancing user experience and enabling end-to-end purchase flow.</li>
+                <li>Designed APIs for browsing products and completing purchases, supporting smooth and scalable e-commerce operations.</li>
+                <li>Tested endpoints using Postman and documented APIs with Swagger, ensuring reliability, maintainability, and easy onboarding for developers.</li>
+            </ul>
+        </div>
+
+        <!-- ERP System -->
+        <div class="project">
+            <div class="project-title">ERP System</div>
+            <div class="project-tech">Django | Team Lead | Group Project</div>
+            <ul class="project-tasks">
+                <li>Developed a scalable backend system for managing student and academic data using Django, supporting 100+ concurrent users and streamlining administrative workflows by 40%.</li>
+                <li>Designed and implemented the overall system architecture and core backend components, improving system scalability and maintainability.</li>
+                <li>Developed Head of Department (HOD) functionality with role-based access, enhancing security and role-specific workflows.</li>
+                <li>Coordinated a team of peers, assigned tasks, and reviewed contributions, resulting in 20% faster project delivery.</li>
+                <li>Ensured integration of modules and codebase consistency, reducing bugs and improving system reliability.</li>
+            </ul>
+        </div>
+
+
+        <h2>Languages</h2>
+        <p style="white-space: pre-line;">{{ resume.languages }}</p>
+
+
+
+    </div>
+</body>
+</html>
